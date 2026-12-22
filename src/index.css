@@ -1,0 +1,286 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-canvas: #f6f6f3;
+  --bg-surface: #ffffff;
+  --bg-surface-translucent: rgba(255, 255, 255, 0.94);
+  --bg-composer: rgba(255, 255, 255, 0.92);
+  --bg-subtle: #efefe9;
+  --bg-input: #f6f6f3;
+  --bg-popover: #ffffff;
+  --bg-modal-sheet: #ffffff;
+  --bg-modal-muted: #f6f6f3;
+  --bg-hover: rgba(239, 239, 233, 0.75);
+  --bg-active: #efefe9;
+
+  --text-primary: #1f1e1c;
+  --text-secondary: #7a7771;
+  --text-muted: #b0ada6;
+  --text-group: #a8a49c;
+
+  --border-hairline: rgba(234, 234, 228, 0.88);
+  --border-strong: rgba(31, 30, 28, 0.22);
+
+  --accent-primary: #1f1e1c;
+  --accent-primary-text: #ffffff;
+  --accent-pin: #c97a1a;
+  --accent-danger: #c83e37;
+  --bg-danger-soft: #fdf2f2;
+  --text-danger-deep: #9b2c26;
+
+  --bg-toast: #262522;
+  --text-toast: rgba(255, 255, 255, 0.95);
+  --text-toast-action: #f2a94b;
+
+  --handle-bar: #e2e0d8;
+  --ring-track: #f1f0ec;
+  --switch-off: #dfddd5;
+  --scrim: rgba(0, 0, 0, 0.3);
+
+  --card-shadow: 0 2px 10px rgba(31, 30, 28, 0.04);
+  --composer-shadow: 0 4px 20px rgba(31, 30, 28, 0.06);
+  --popover-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  --pill-active-glow: none;
+
+  /* 记事标签柔和色 */
+  --tag-todo-bg: #eef3fd;
+  --tag-todo-text: #2f5bc0;
+  --tag-idea-bg: #fdf5e9;
+  --tag-idea-text: #a66213;
+  --tag-expense-bg: #edf7f2;
+  --tag-expense-text: #267351;
+  --tag-memo-bg: #f1f0ec;
+  --tag-memo-text: #57544f;
+
+  /* 消费类型柔和色 */
+  --exp-food-bg: #fdf5e9;
+  --exp-food-text: #a66213;
+  --exp-daily-bg: #edf7f2;
+  --exp-daily-text: #267351;
+  --exp-transport-bg: #eef3fd;
+  --exp-transport-text: #2f5bc0;
+  --exp-shopping-bg: #f5eff9;
+  --exp-shopping-text: #6a4a82;
+  --exp-entertainment-bg: #fcefed;
+  --exp-entertainment-text: #a14637;
+  --exp-other-bg: #f1f0ec;
+  --exp-other-text: #57544f;
+
+  /* 日历角标 */
+  --cal-note-badge-bg: #fdf5e9;
+  --cal-note-badge-text: #c97a1a;
+  --cal-exp-badge-bg: #edf7f2;
+  --cal-exp-badge-text: #267351;
+}
+
+.dark {
+  --bg-canvas: #12131a;
+  --bg-surface: #1c1f2b;
+  --bg-surface-translucent: rgba(28, 31, 43, 0.88);
+  --bg-composer: rgba(28, 31, 43, 0.78);
+  --bg-subtle: #232736;
+  --bg-input: #151823;
+  --bg-popover: #232738;
+  --bg-modal-sheet: #191c27;
+  --bg-modal-muted: #131520;
+  --bg-hover: rgba(255, 255, 255, 0.06);
+  --bg-active: rgba(255, 255, 255, 0.11);
+
+  --text-primary: #f3f4f8;
+  --text-secondary: #9ca3b8;
+  --text-muted: #676e86;
+  --text-group: #8890a8;
+
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.22);
+
+  --accent-primary: #eef0ff;
+  --accent-primary-text: #141622;
+  --accent-pin: #f0ab4c;
+  --accent-danger: #f2746d;
+  --bg-danger-soft: rgba(242, 116, 109, 0.14);
+  --text-danger-deep: #f8a29d;
+
+  --bg-toast: #282c3f;
+  --text-toast: #f3f4f8;
+  --text-toast-action: #f4b75b;
+
+  --handle-bar: rgba(255, 255, 255, 0.18);
+  --ring-track: rgba(255, 255, 255, 0.08);
+  --switch-off: #31364a;
+  --scrim: rgba(5, 6, 12, 0.62);
+
+  --card-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+  --composer-shadow: 0 8px 28px rgba(0, 0, 0, 0.42);
+  --popover-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+  --pill-active-glow: 0 0 16px rgba(226, 230, 255, 0.22);
+
+  /* 深色模式标签配色：柔和清晰且参考图2的薰衣草高对比质感 */
+  --tag-todo-bg: #dce5ff;
+  --tag-todo-text: #22418f;
+  --tag-idea-bg: rgba(240, 171, 76, 0.18);
+  --tag-idea-text: #f5c074;
+  --tag-expense-bg: rgba(62, 155, 114, 0.2);
+  --tag-expense-text: #72cfa4;
+  --tag-memo-bg: rgba(255, 255, 255, 0.1);
+  --tag-memo-text: #cdd3e4;
+
+  /* 深色消费类型柔和色 */
+  --exp-food-bg: rgba(217, 138, 43, 0.18);
+  --exp-food-text: #f3b567;
+  --exp-daily-bg: rgba(62, 155, 114, 0.18);
+  --exp-daily-text: #72cfa4;
+  --exp-transport-bg: rgba(75, 123, 236, 0.2);
+  --exp-transport-text: #8eb2ff;
+  --exp-shopping-bg: rgba(142, 108, 168, 0.22);
+  --exp-shopping-text: #cca9e6;
+  --exp-entertainment-bg: rgba(204, 107, 90, 0.2);
+  --exp-entertainment-text: #f29d8f;
+  --exp-other-bg: rgba(255, 255, 255, 0.1);
+  --exp-other-text: #c2c8da;
+
+  /* 日历角标 */
+  --cal-note-badge-bg: rgba(240, 171, 76, 0.2);
+  --cal-note-badge-text: #f5be6b;
+  --cal-exp-badge-bg: rgba(62, 155, 114, 0.22);
+  --cal-exp-badge-text: #74d4a8;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100dvh;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC",
+      "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-bottom {
+  padding-bottom: max(12px, env(safe-area-inset-bottom, 0px));
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sheetUp {
+  from {
+    opacity: 0.6;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes toastUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tabFadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes tabFadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes tabFadeSoftIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 180ms ease-out both;
+}
+
+.animate-sheet-up {
+  animation: sheetUp 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-pop-in {
+  animation: popIn 140ms ease-out both;
+}
+
+.animate-toast-up {
+  animation: toastUp 150ms ease-out both;
+}
+
+.animate-tab-fade-in-right {
+  animation: tabFadeInRight 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-tab-fade-in-left {
+  animation: tabFadeInLeft 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-tab-fade-soft-in {
+  animation: tabFadeSoftIn 220ms ease-out both;
+}
