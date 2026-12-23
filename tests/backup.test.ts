@@ -84,6 +84,7 @@ describe('JSON 备份校验与解析', () => {
       lastUsedExpenseCategory: 'daily',
       showCompleted: false,
       sortMode: 'date_desc',
+      hapticsEnabled: false,
     };
     const notes = [makeNote({ id: 'n1', content: '买咖啡  ¥18\n类型：餐饮', tag: 'expense' })];
     const payload = createBackupPayload(notes, settings, 1_700_000_123_000);
@@ -106,6 +107,7 @@ describe('JSON 备份校验与解析', () => {
     expect(legacyParsed.settings.lastUsedTag).toBe('expense');
     expect(legacyParsed.settings.lastUsedExpenseCategory).toBe('food');
     expect(legacyParsed.settings.sortMode).toBe('default');
+    expect(legacyParsed.settings.hapticsEnabled).toBe(true);
   });
 
   it('拒绝非法 JSON、错误版本号、非法标签及纯空白正文', () => {
@@ -243,6 +245,7 @@ describe('storageService 异步存储与容错', () => {
       lastUsedExpenseCategory: 'transport',
       showCompleted: false,
       sortMode: 'date_asc',
+      hapticsEnabled: false,
     });
 
     const loadedNotes = await storageService.loadNotes();
@@ -254,6 +257,7 @@ describe('storageService 异步存储与容错', () => {
       lastUsedExpenseCategory: 'transport',
       showCompleted: false,
       sortMode: 'date_asc',
+      hapticsEnabled: false,
     });
 
     store.set(
@@ -268,6 +272,7 @@ describe('storageService 异步存储与容错', () => {
       lastUsedExpenseCategory: 'food',
       showCompleted: true,
       sortMode: 'default',
+      hapticsEnabled: true,
     });
   });
 
@@ -282,6 +287,7 @@ describe('storageService 异步存储与容错', () => {
       lastUsedExpenseCategory: 'food',
       showCompleted: true,
       sortMode: 'default',
+      hapticsEnabled: true,
     });
     warnSpy.mockRestore();
   });

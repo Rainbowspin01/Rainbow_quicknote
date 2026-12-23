@@ -116,11 +116,14 @@ export function isValidAppSettings(value: unknown): value is AppSettings {
   const expenseCatValid =
     value.lastUsedExpenseCategory === undefined ||
     isValidExpenseCategory(value.lastUsedExpenseCategory);
+  const hapticsValid =
+    value.hapticsEnabled === undefined || typeof value.hapticsEnabled === 'boolean';
   return (
     normalizeNoteTag(value.lastUsedTag) !== null &&
     typeof value.showCompleted === 'boolean' &&
     sortModeValid &&
-    expenseCatValid
+    expenseCatValid &&
+    hapticsValid
   );
 }
 
@@ -129,6 +132,7 @@ export function normalizeAppSettings(value: {
   lastUsedExpenseCategory?: ExpenseCategory;
   showCompleted: boolean;
   sortMode?: SortMode;
+  hapticsEnabled?: boolean;
 }): AppSettings {
   return {
     lastUsedTag: normalizeNoteTag(value.lastUsedTag) ?? 'todo',
@@ -138,6 +142,7 @@ export function normalizeAppSettings(value: {
         : 'food',
     showCompleted: value.showCompleted,
     sortMode: value.sortMode ?? 'default',
+    hapticsEnabled: value.hapticsEnabled ?? true,
   };
 }
 

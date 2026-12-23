@@ -234,7 +234,13 @@ const config: CapacitorConfig = {
   appName: 'Rainbow简记',
   webDir: 'dist',
   android: {
-    adjustMarginsForEdgeToEdge: 'auto',
+    // 由 MainActivity.java 统一接管 systemBars + displayCutout + ime（软键盘）insets，避免默认 Edge-to-Edge 吞掉 IME 导致键盘遮挡输入框
+    adjustMarginsForEdgeToEdge: 'disable',
+  },
+  plugins: {
+    StatusBar: {
+      overlaysWebView: false,
+    },
   },
 };
 

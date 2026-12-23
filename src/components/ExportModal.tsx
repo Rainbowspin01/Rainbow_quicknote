@@ -29,6 +29,7 @@ interface ExportModalProps {
   onChangeThemeMode: (mode: ThemeMode) => void;
   onClose: () => void;
   onToggleShowCompleted: (showCompleted: boolean) => void;
+  onToggleHaptics: (hapticsEnabled: boolean) => void;
   onImportJson: (jsonText: string, mode: ImportMode) => Promise<unknown>;
   onNotify: (message: string) => void;
 }
@@ -54,6 +55,7 @@ export function ExportModal({
   onChangeThemeMode,
   onClose,
   onToggleShowCompleted,
+  onToggleHaptics,
   onImportJson,
   onNotify,
 }: ExportModalProps) {
@@ -131,7 +133,7 @@ export function ExportModal({
 
   return (
     <div
-      className="animate-fade-in fixed inset-0 z-50 flex items-end justify-center bg-[var(--scrim)]"
+      className="animate-fade-in modal-backdrop z-50 flex items-end justify-center bg-[var(--scrim)]"
       onClick={handleClose}
       role="dialog"
       aria-modal="true"
@@ -139,7 +141,7 @@ export function ExportModal({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="animate-sheet-up safe-bottom flex max-h-[86dvh] w-full max-w-lg flex-col rounded-t-3xl border-t border-[var(--border-hairline)] bg-[var(--bg-modal-muted)]"
+        className="animate-sheet-up safe-bottom flex max-h-[92%] w-full max-w-lg flex-col rounded-t-3xl border-t border-[var(--border-hairline)] bg-[var(--bg-modal-muted)]"
       >
         <div className="flex justify-center pt-2.5">
           <div className="h-1 w-9 rounded-full bg-[var(--handle-bar)]" />
@@ -194,11 +196,11 @@ export function ExportModal({
             </div>
           </section>
 
-          <section aria-label="列表显示">
+          <section aria-label="交互与显示">
             <h2 className="mb-2 px-1 text-[12px] font-medium tracking-wide text-[var(--text-secondary)]">
-              列表显示
+              交互与显示
             </h2>
-            <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4">
+            <div className="divide-y divide-[var(--border-hairline)] rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4">
               <div className="flex min-h-[54px] items-center justify-between py-2">
                 <div>
                   <p className="text-[15px] text-[var(--text-primary)]">显示已完成记事</p>
@@ -221,6 +223,35 @@ export function ExportModal({
                   <span
                     className={`inline-block h-5 w-5 rounded-full shadow-sm transition-transform ${
                       settings.showCompleted
+                        ? 'translate-x-6 bg-[var(--accent-primary-text)]'
+                        : 'translate-x-1 bg-white'
+                    }`}
+                  />
+                </button>
+              </div>
+
+              <div className="flex min-h-[54px] items-center justify-between py-2">
+                <div>
+                  <p className="text-[15px] text-[var(--text-primary)]">触感震动反馈</p>
+                  <p className="text-[12px] text-[var(--text-secondary)]">
+                    开启后在勾选、置顶及左右滑切页时轻震动
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={settings.hapticsEnabled}
+                  aria-label="切换触感震动反馈"
+                  onClick={() => onToggleHaptics(!settings.hapticsEnabled)}
+                  className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors ${
+                    settings.hapticsEnabled
+                      ? 'bg-[var(--accent-primary)]'
+                      : 'bg-[var(--switch-off)]'
+                  }`}
+                >
+                  <span
+                    className={`inline-block h-5 w-5 rounded-full shadow-sm transition-transform ${
+                      settings.hapticsEnabled
                         ? 'translate-x-6 bg-[var(--accent-primary-text)]'
                         : 'translate-x-1 bg-white'
                     }`}

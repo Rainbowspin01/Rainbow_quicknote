@@ -113,7 +113,7 @@ export function CalendarModal({
 
   return (
     <div
-      className="animate-fade-in fixed inset-0 z-50 flex items-end justify-center bg-[var(--scrim)]"
+      className="animate-fade-in modal-backdrop z-50 flex items-end justify-center bg-[var(--scrim)]"
       onClick={onClose}
       role="dialog"
       aria-modal="true"

@@ -43,7 +43,17 @@ function isShareCanceledError(error: unknown): boolean {
   return /cancel/i.test(error.message);
 }
 
+let hapticsEnabled = true;
+
 export const nativeService = {
+  setHapticsEnabled(enabled: boolean): void {
+    hapticsEnabled = enabled;
+  },
+
+  isHapticsEnabled(): boolean {
+    return hapticsEnabled;
+  },
+
   async copyText(text: string): Promise<boolean> {
     if (isNativePlatform()) {
       try {
@@ -65,7 +75,10 @@ export const nativeService = {
     return fallbackCopyText(text);
   },
 
-  async triggerHaptic(): Promise<void> {
+  async triggerHaptic(enabledOverride?: boolean): Promise<void> {
+    const allowed = enabledOverride !== undefined ? enabledOverride : hapticsEnabled;
+    if (!allowed) return;
+
     if (isNativePlatform()) {
       try {
         await Haptics.impact({ style: ImpactStyle.Light });

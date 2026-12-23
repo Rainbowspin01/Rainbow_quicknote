@@ -42,6 +42,7 @@ export interface AppSettings {
   lastUsedExpenseCategory: ExpenseCategory;
   showCompleted: boolean;
   sortMode: SortMode;
+  hapticsEnabled: boolean;
 }
 
 export interface BackupPayload {
@@ -215,4 +216,5 @@ export const DEFAULT_SETTINGS: AppSettings = {
   lastUsedExpenseCategory: 'food',
   showCompleted: true,
   sortMode: 'default',
+  hapticsEnabled: true,
 };

@@ -66,7 +66,7 @@ export function ExpenseEditModal({
 
   return (
     <div
-      className="animate-fade-in fixed inset-0 z-50 flex items-end justify-center bg-[var(--scrim)]"
+      className="animate-fade-in modal-backdrop z-50 flex items-end justify-center bg-[var(--scrim)]"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -74,7 +74,7 @@ export function ExpenseEditModal({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="animate-sheet-up safe-bottom flex max-h-[85dvh] w-full max-w-lg flex-col rounded-t-3xl border-t border-[var(--border-hairline)] bg-[var(--bg-modal-sheet)]"
+        className="animate-sheet-up safe-bottom flex max-h-[92%] w-full max-w-lg flex-col rounded-t-3xl border-t border-[var(--border-hairline)] bg-[var(--bg-modal-sheet)]"
       >
         <div className="flex justify-center pt-2.5">
           <div className="h-1 w-9 rounded-full bg-[var(--handle-bar)]" />

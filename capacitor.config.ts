@@ -5,7 +5,13 @@ const config: CapacitorConfig = {
   appName: 'Rainbow简记',
   webDir: 'dist',
   android: {
-    adjustMarginsForEdgeToEdge: 'auto',
+    // 由 MainActivity.java 统一处理 systemBars + displayCutout + ime（软键盘）安全区与视口缩放
+    adjustMarginsForEdgeToEdge: 'disable',
+  },
+  plugins: {
+    StatusBar: {
+      overlaysWebView: false,
+    },
   },
 };
 

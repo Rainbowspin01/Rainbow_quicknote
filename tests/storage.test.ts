@@ -132,12 +132,14 @@ describe('storageService', () => {
       lastUsedExpenseCategory: 'transport',
       showCompleted: false,
       sortMode: 'date_desc',
+      hapticsEnabled: false,
     });
     expect(await storageService.loadSettings()).toEqual({
       lastUsedTag: 'idea',
       lastUsedExpenseCategory: 'transport',
       showCompleted: false,
       sortMode: 'date_desc',
+      hapticsEnabled: false,
     });
 
     memoryStorage.setItem(THEME_STORAGE_KEY, JSON.stringify({ schemaVersion: 1, data: 'neon' }));

@@ -14,6 +14,7 @@ import { useNotes, type ExpenseInput } from './hooks/useNotes';
 import { useTheme } from './hooks/useTheme';
 import { useBackButton } from './hooks/useBackButton';
 import { useHorizontalSwipe } from './hooks/useHorizontalSwipe';
+import { useKeyboardViewport } from './hooks/useKeyboardViewport';
 import { useTabFadeTransition, type FadePhase } from './hooks/useTabFadeTransition';
 import { nativeService } from './services/native';
 import {
@@ -105,6 +106,7 @@ function buildFadeMotion(
 }
 
 export function App() {
+  useKeyboardViewport();
   const { themeMode, isDark, setThemeMode } = useTheme();
   const {
     notes,
@@ -122,6 +124,7 @@ export function App() {
     deleteNote,
     copyNote,
     setShowCompleted,
+    setHapticsEnabled,
     setLastUsedTag,
     setLastUsedExpenseCategory,
     setSortMode,
@@ -199,7 +202,7 @@ export function App() {
         if (!target) return;
         closeAllPopovers();
         setActiveFilter(target);
-        void nativeService.triggerHaptic();
+        void nativeService.triggerHaptic(settings.hapticsEnabled);
       } else {
         const target = getAdjacentOption(
           EXPENSE_FILTER_OPTIONS,
@@ -209,10 +212,10 @@ export function App() {
         if (!target) return;
         closeAllPopovers();
         setActiveExpenseCategory(target);
-        void nativeService.triggerHaptic();
+        void nativeService.triggerHaptic(settings.hapticsEnabled);
       }
     },
-    [activeSection, activeFilter, activeExpenseCategory, closeAllPopovers],
+    [activeSection, activeFilter, activeExpenseCategory, settings.hapticsEnabled, closeAllPopovers],
   );
 
   const { dragOffsetX, isDraggingHorizontal, swipeHandlers } = useHorizontalSwipe({
@@ -462,12 +465,12 @@ export function App() {
   );
 
   return (
-    <div className="relative h-[100dvh] w-full overflow-hidden bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+    <div className="app-viewport relative w-full overflow-hidden bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       <BackgroundDecor isDark={isDark} />
 
       <div
         onClick={closeAllPopovers}
-        className="relative z-10 mx-auto flex h-[100dvh] w-full max-w-lg flex-col overflow-hidden bg-transparent"
+        className="app-viewport relative z-10 mx-auto flex w-full max-w-lg flex-col overflow-hidden bg-transparent"
       >
         <Header
           activeSection={activeSection}
@@ -858,6 +861,7 @@ export function App() {
           onChangeThemeMode={(mode) => void setThemeMode(mode)}
           onClose={() => setIsSettingsOpen(false)}
           onToggleShowCompleted={(value) => void setShowCompleted(value)}
+          onToggleHaptics={(value) => void setHapticsEnabled(value)}
           onImportJson={importBackupFromJson}
           onNotify={(msg) => showToast(msg)}
         />

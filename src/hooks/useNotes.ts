@@ -85,6 +85,7 @@ export function useNotes() {
         if (!active) return;
         setSettings(loadedSettings);
         settingsRef.current = loadedSettings;
+        nativeService.setHapticsEnabled(loadedSettings.hapticsEnabled);
         const sorted = sortNotes(loadedNotes, loadedSettings.sortMode);
         setNotes(sorted);
         notesRef.current = sorted;
@@ -119,6 +120,7 @@ export function useNotes() {
     async (nextSettings: AppSettings) => {
       setSettings(nextSettings);
       settingsRef.current = nextSettings;
+      nativeService.setHapticsEnabled(nextSettings.hapticsEnabled);
       try {
         await storageService.saveSettings(nextSettings);
       } catch (error) {
@@ -242,7 +244,7 @@ export function useNotes() {
       const target = notesRef.current.find((item) => item.id === id);
       if (!target) return;
 
-      void nativeService.triggerHaptic();
+      void nativeService.triggerHaptic(settingsRef.current.hapticsEnabled);
       const nextDone = !target.isDone;
       const nextList = notesRef.current.map((item) =>
         item.id === id ? { ...item, isDone: nextDone } : item,
@@ -270,7 +272,7 @@ export function useNotes() {
       const target = notesRef.current.find((item) => item.id === id);
       if (!target) return;
 
-      void nativeService.triggerHaptic();
+      void nativeService.triggerHaptic(settingsRef.current.hapticsEnabled);
       const nextPinned = !target.isPinned;
       const nextList = notesRef.current.map((item) =>
         item.id === id ? { ...item, isPinned: nextPinned } : item,
@@ -314,6 +316,17 @@ export function useNotes() {
   const setShowCompleted = useCallback(
     async (showCompleted: boolean) => {
       await persistSettings({ ...settingsRef.current, showCompleted });
+    },
+    [persistSettings],
+  );
+
+  const setHapticsEnabled = useCallback(
+    async (hapticsEnabled: boolean) => {
+      nativeService.setHapticsEnabled(hapticsEnabled);
+      if (hapticsEnabled) {
+        void nativeService.triggerHaptic(true);
+      }
+      await persistSettings({ ...settingsRef.current, hapticsEnabled });
     },
     [persistSettings],
   );
@@ -385,6 +398,7 @@ export function useNotes() {
     deleteNote,
     copyNote,
     setShowCompleted,
+    setHapticsEnabled,
     setLastUsedTag,
     setLastUsedExpenseCategory,
     setSortMode,
